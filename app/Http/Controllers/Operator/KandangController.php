@@ -39,7 +39,7 @@ class KandangController extends Controller
                 ],
                 [
                     'kode_kandang' => 'Kandang A1',
-                    'nama_kandang' => 'Kandang A1 (Kawin / Pemacakan)'
+                    'nama_kandang' => 'Kandang A1 (Kawin / Pemacakan)',
                     'tipe_kandang' => 'Kawin',
                     'kapasitas'    => 20,
                     'keterangan'   => 'Siklus perkawinan indukan dan pejantan trah unggul'
@@ -118,8 +118,8 @@ class KandangController extends Controller
                 $kKode    = strtolower(trim($k->kode_kandang ?? ''));
                 $kNama    = strtolower(trim($k->nama_kandang ?? ''));
 
-                return $tKandang === $kKode || 
-                       $tKandang === $kNama || 
+                return $tKandang === $kKode ||
+                       $tKandang === $kNama ||
                        ($tKandang !== '' && str_contains($kNama, $tKandang)) ||
                        ($kKode !== '' && str_contains($tKandang, $kKode));
             })->values();
@@ -147,13 +147,13 @@ class KandangController extends Controller
         foreach ($ternakAktif as $t) {
             $kandangName = strtolower($t['kandang']);
             $hari        = $t['hari_di_kandang'];
-            
+
             // Mendeteksi status bunting dari variasi kata (HAMIL / BUNTING)
-            $isHamil = str_contains(strtoupper($t['status_kehamilan']), 'HAMIL') || 
+            $isHamil = str_contains(strtoupper($t['status_kehamilan']), 'HAMIL') ||
                        str_contains(strtoupper($t['status_kehamilan']), 'BUNTING');
-            
+
             // Mendeteksi status perawatan medis (SAKIT / KARANTINA)
-            $isSakit = str_contains(strtoupper($t['kondisi_kesehatan']), 'SAKIT') || 
+            $isSakit = str_contains(strtoupper($t['kondisi_kesehatan']), 'SAKIT') ||
                        str_contains(strtoupper($t['kondisi_kesehatan']), 'KARANTINA');
 
             // A. Indukan Bunting tapi belum di Kandang Bunting
@@ -280,8 +280,8 @@ class KandangController extends Controller
             'catatan'           => 'nullable|string|max:255',
         ]);
 
-        $tglMasuk = $request->filled('tgl_masuk_kandang') 
-            ? $request->input('tgl_masuk_kandang') 
+        $tglMasuk = $request->filled('tgl_masuk_kandang')
+            ? $request->input('tgl_masuk_kandang')
             : now()->toDateString();
 
         $updateData = [
